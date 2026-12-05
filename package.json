@@ -1,6 +1,6 @@
 {
   "name": "onepeek-community",
-  "version": "1.1.3",
+  "version": "1.1.7",
   "license": "GPL-3.0-only",
   "description": "OnePeek Community — Open-source lightweight offline file viewer & Windows Spacebar QuickLook built with Tauri 2 & Rust",
   "type": "module",
@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "tauri:build": "cargo sweep --stamp src-tauri && tauri build && cargo sweep --file src-tauri",
+    "tauri:sweep": "cargo sweep --time 1 src-tauri"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.2.0",

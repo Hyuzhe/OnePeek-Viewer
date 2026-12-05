@@ -1,24 +1,22 @@
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Archive, ChevronRight, Folder, Loader2, Search } from "lucide-react";
+import { getFileExtension } from "../core/pathUtils";
 import type { ViewerProps, ZipEntryInfo } from "../core/types";
 import { useAsyncResource } from "../core/useAsyncResource";
+import { useVirtualWindow } from "../core/useVirtualWindow";
 import { getViewerBadge, resolveViewer } from "../core/viewerRegistry";
 import { useI18n } from "../i18n";
 import { FileBridge, formatBytes } from "../services/fileBridge";
 import { ViewerError, ViewerLoading } from "../components/StatusView";
 
-function getEntryExt(name: string): string {
-  const leaf = name.split("/").pop() ?? name;
-  const lower = leaf.toLowerCase();
-  if (lower.endsWith(".nii.gz")) return "nii.gz";
-  if (lower.endsWith(".tar.gz")) return "tar.gz";
-  const dotIdx = leaf.lastIndexOf(".");
-  return dotIdx > 0 ? leaf.slice(dotIdx + 1).toLowerCase() : "";
-}
+const ARCHIVE_ROW_HEIGHT = 36;
+const ARCHIVE_OVERSCAN = 25;
+const ARCHIVE_HEADER_HEIGHT = 34;
 
 export function ArchiveViewer({ file, onOpenArchiveEntry }: ViewerProps) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [extractingIndex, setExtractingIndex] = useState<number | null>(null);
   const [extractError, setExtractError] = useState<string | null>(null);
   const { data, loading, error } = useAsyncResource(
@@ -33,9 +31,28 @@ export function ArchiveViewer({ file, onOpenArchiveEntry }: ViewerProps) {
 
   const filtered = useMemo(() => {
     if (!data) return [];
-    const kw = query.trim().toLowerCase();
+    const kw = deferredQuery.trim().toLowerCase();
     return kw ? data.filter((e) => e.name.toLowerCase().includes(kw)) : data;
-  }, [data, query]);
+  }, [data, deferredQuery]);
+
+  const {
+    containerRef: scrollRef,
+    onScroll: handleScroll,
+    startIdx,
+    endIdx,
+    topPad,
+    bottomPad,
+  } = useVirtualWindow<HTMLDivElement>({
+    itemCount: filtered.length,
+    rowHeight: ARCHIVE_ROW_HEIGHT,
+    overscan: ARCHIVE_OVERSCAN,
+    headerOffsetPx: ARCHIVE_HEADER_HEIGHT,
+    minCount: 200,
+    defaultViewportHeight: 640,
+    resetDeps: [deferredQuery, file.path],
+    observeDeps: [loading],
+  });
+  const visibleEntries = filtered.slice(startIdx, endIdx);
 
   const handleOpenEntry = async (item: ZipEntryInfo) => {
     if (item.is_dir || !onOpenArchiveEntry || extractingIndex !== null) return;
@@ -74,7 +91,7 @@ export function ArchiveViewer({ file, onOpenArchiveEntry }: ViewerProps) {
         {extractError && <span className="archive-inline-err">{extractError}</span>}
       </div>
 
-      <div className="sheet-scroll archive-scroll">
+      <div ref={scrollRef} className="sheet-scroll archive-scroll" onScroll={handleScroll}>
         <table className="data-grid archive-grid">
           <colgroup>
             <col className="archive-col-type" />
@@ -96,8 +113,13 @@ export function ArchiveViewer({ file, onOpenArchiveEntry }: ViewerProps) {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((item) => {
-              const ext = item.is_dir ? "" : getEntryExt(item.name);
+            {topPad > 0 && (
+              <tr aria-hidden="true" style={{ height: topPad }}>
+                <td colSpan={5} />
+              </tr>
+            )}
+            {visibleEntries.map((item) => {
+              const ext = item.is_dir ? "" : getFileExtension(item.name);
               const desc = item.is_dir ? null : resolveViewer(ext);
               const isBusy = extractingIndex === item.index;
               return (
@@ -145,6 +167,11 @@ export function ArchiveViewer({ file, onOpenArchiveEntry }: ViewerProps) {
                 </tr>
               );
             })}
+            {bottomPad > 0 && (
+              <tr aria-hidden="true" style={{ height: bottomPad }}>
+                <td colSpan={5} />
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

@@ -737,20 +737,25 @@ mod tests {
 
     #[test]
     fn test_local_html_mount_and_relative_assets() {
-        let tmp_dir = std::env::temp_dir().join("onepeek_comm_html_test");
-        let css_dir = tmp_dir.join("assets");
+        let base_dir = std::env::temp_dir().join("onepeek_comm_html_test");
+        let _ = std::fs::remove_dir_all(&base_dir);
+        let site_dir = base_dir.join("site");
+        let css_dir = site_dir.join("assets");
         let _ = std::fs::create_dir_all(&css_dir);
 
-        let html_path = tmp_dir.join("index.html");
+        let html_path = site_dir.join("index.html");
         let css_path = css_dir.join("style.css");
+        let secret_path = base_dir.join("outside_secret.txt");
         let _ = std::fs::write(
             &html_path,
             b"<!DOCTYPE html><html><body><h1>Hello</h1></body></html>",
         );
         let _ = std::fs::write(&css_path, b"body { color: red; }");
+        let _ = std::fs::write(&secret_path, b"TOP_SECRET");
 
         let state = ActiveHtmlState::default();
         let entry_href = mount_local_html(&html_path.to_string_lossy(), &state).expect("mount html");
+        assert_eq!(entry_href, "index.html");
         let root_dir = state.root_dir.lock().unwrap().clone().unwrap();
 
         let (html_bytes, html_mime) =
@@ -758,14 +763,16 @@ mod tests {
         assert!(html_mime.starts_with("text/html"));
         assert!(String::from_utf8_lossy(&html_bytes).contains("OMNI_HTML_KEY"));
 
-        let parent_href = entry_href.rsplit_once('/').map(|(p, _)| p).unwrap_or("");
-        let css_uri = format!("/{parent_href}/assets/style.css");
         let (css_bytes, css_mime) =
-            read_local_html_resource(&root_dir, &css_uri).expect("read relative css");
+            read_local_html_resource(&root_dir, "/assets/style.css").expect("read relative css");
         assert!(css_mime.starts_with("text/css"));
         assert_eq!(css_bytes, b"body { color: red; }");
 
-        let _ = std::fs::remove_dir_all(&tmp_dir);
+        // Verify path traversal above mounted HTML parent directory is rejected
+        let escaped = read_local_html_resource(&root_dir, "/../outside_secret.txt");
+        assert!(escaped.is_err());
+
+        let _ = std::fs::remove_dir_all(&base_dir);
     }
 
     #[test]

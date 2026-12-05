@@ -93,23 +93,26 @@ fn run_com_worker(
 // avoiding global WH_KEYBOARD_LL hooks that trigger false positives in antivirus monitors.
 fn run_explorer_space_watcher(enabled: Arc<AtomicBool>, tx: Sender<(isize, isize)>) {
     let mut space_was_down = false;
+    let mut last_fg_raw = 0isize;
+    let mut last_is_explorer = false;
 
     loop {
         if !enabled.load(Ordering::Relaxed) {
             space_was_down = false;
+            last_fg_raw = 0;
             thread::sleep(Duration::from_millis(250));
             continue;
         }
 
         let fg = unsafe { GetForegroundWindow() };
         let fg_raw = fg.0 as isize;
-        let top_class = window_class_name(fg_raw);
-        if !matches!(
-            top_class.as_str(),
-            "CabinetWClass" | "ExploreWClass" | "Progman" | "WorkerW"
-        ) {
+        if fg_raw != last_fg_raw {
+            last_fg_raw = fg_raw;
+            last_is_explorer = crate::shell_explorer::is_explorer_or_desktop_hwnd(fg_raw);
+        }
+        if !last_is_explorer {
             space_was_down = false;
-            thread::sleep(Duration::from_millis(120));
+            thread::sleep(Duration::from_millis(200));
             continue;
         }
 
@@ -121,7 +124,7 @@ fn run_explorer_space_watcher(enabled: Arc<AtomicBool>, tx: Sender<(isize, isize
         }
 
         space_was_down = is_down;
-        thread::sleep(Duration::from_millis(18));
+        thread::sleep(Duration::from_millis(35));
     }
 }
 

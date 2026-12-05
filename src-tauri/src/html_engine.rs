@@ -40,36 +40,32 @@ const HTML_BRIDGE_SNIPPET: &str = r#"
 </script>
 "#;
 
-/// Mount a local HTML file by anchoring its drive/share root and returning its relative URI path.
+/// Mount a local HTML file by anchoring its parent directory and returning its filename URI path.
 pub fn mount_local_html(file_path: &str, state: &ActiveHtmlState) -> Result<String, String> {
-    let canonical = PathBuf::from(file_path);
+    let canonical = fs::canonicalize(file_path)
+        .map_err(|_| "HTML file does not exist".to_string())?;
     if !canonical.is_file() {
         return Err("HTML file does not exist".to_string());
     }
 
     let root = canonical
-        .ancestors()
-        .last()
+        .parent()
         .map(Path::to_path_buf)
-        .ok_or_else(|| "Cannot determine root directory for HTML file".to_string())?;
+        .ok_or_else(|| "Cannot determine parent directory for HTML file".to_string())?;
 
-    let rel = canonical
-        .strip_prefix(&root)
-        .map_err(|e| format!("Failed resolving relative HTML path: {e}"))?;
-
-    let posix_href = rel
-        .components()
-        .map(|c| c.as_os_str().to_string_lossy().into_owned())
-        .collect::<Vec<_>>()
-        .join("/");
+    let leaf_href = canonical
+        .file_name()
+        .map(|s| s.to_string_lossy().into_owned())
+        .filter(|s| !s.is_empty())
+        .ok_or_else(|| "Cannot determine HTML file name".to_string())?;
 
     if let Ok(mut guard) = state.root_dir.lock() {
         *guard = Some(root);
     }
-    Ok(posix_href)
+    Ok(leaf_href)
 }
 
-/// Resolve and serve an HTML page or its relative local assets (CSS, JS, images, fonts).
+/// Resolve and serve an HTML page or its relative local assets confined strictly within `root_dir`.
 pub fn read_local_html_resource(root_dir: &Path, raw_uri_path: &str) -> Result<(Vec<u8>, &'static str), String> {
     let decoded = percent_decode_str(raw_uri_path.trim_start_matches('/'))
         .decode_utf8_lossy()
@@ -81,7 +77,9 @@ pub fn read_local_html_resource(root_dir: &Path, raw_uri_path: &str) -> Result<(
         match seg {
             "" | "." => {}
             ".." => {
-                clean_segments.pop();
+                if clean_segments.pop().is_none() {
+                    return Err("Access denied: path traverses above mounted HTML directory".to_string());
+                }
             }
             part => clean_segments.push(part),
         }
@@ -92,10 +90,18 @@ pub fn read_local_html_resource(root_dir: &Path, raw_uri_path: &str) -> Result<(
         full_path.push(seg);
     }
 
-    let raw_bytes = fs::read(&full_path)
+    let canon_root = fs::canonicalize(root_dir)
+        .map_err(|_| "Mounted HTML directory unavailable".to_string())?;
+    let canon_target = fs::canonicalize(&full_path)
+        .map_err(|e| format!("Local HTML resource not found ({}): {e}", full_path.display()))?;
+    if !canon_target.starts_with(&canon_root) || !canon_target.is_file() {
+        return Err("Access denied: resource outside mounted HTML directory".to_string());
+    }
+
+    let raw_bytes = fs::read(&canon_target)
         .map_err(|e| format!("Local HTML resource not found ({}): {e}", full_path.display()))?;
 
-    let mime = guess_web_mime(&full_path);
+    let mime = guess_web_mime(&canon_target);
     if mime.starts_with("text/html") {
         return Ok((prepare_html_bytes(&raw_bytes), mime));
     }

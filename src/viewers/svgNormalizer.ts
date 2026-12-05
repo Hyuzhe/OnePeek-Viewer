@@ -1,4 +1,4 @@
-// Normalizes and sanitizes standalone .svg files for safe scalable DOM rendering.
+// Normalizes and sanitizes SVG strings from libcdr WASM or standalone .svg files for safe scalable DOM rendering.
 
 export interface NormalizedSvg {
   svgMarkup: string;
@@ -170,4 +170,48 @@ export function normalizeVectorSvg(
 
   const svgMarkup = new XMLSerializer().serializeToString(root);
   return { svgMarkup, widthPt, heightPt };
+}
+
+function extractOpeningTagAttr(tagSlice: string, attrName: string): string | null {
+  const re = new RegExp(`(?:^|\\s)${attrName}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i");
+  const match = re.exec(tagSlice);
+  return match ? (match[1] ?? match[2] ?? null) : null;
+}
+
+/**
+ * Fast O(1) header-only SVG normalizer for trusted libcdr WASM output inside Web Workers.
+ * Avoids DOMParser/XMLSerializer allocations over multi-megabyte embedded bitmap payloads.
+ */
+export function normalizeTrustedCdrSvg(rawSvg: string): NormalizedSvg {
+  const head = rawSvg.slice(0, 4096);
+  const svgStart = head.search(/<svg(?:\s|>)/i);
+  const openEnd = svgStart >= 0 ? head.indexOf(">", svgStart) : -1;
+  if (svgStart < 0 || openEnd < 0) {
+    throw new Error("CDR 矢量输出不包含有效 SVG 根节点");
+  }
+
+  const openTag = rawSvg.slice(svgStart, openEnd + 1);
+  const innerAttrs = openTag.slice(4, -1);
+  const vb = parseViewBox(extractOpeningTagAttr(innerAttrs, "viewBox"));
+  const attrW = parseLengthToUnit(extractOpeningTagAttr(innerAttrs, "width"), "pt");
+  const attrH = parseLengthToUnit(extractOpeningTagAttr(innerAttrs, "height"), "pt");
+
+  const widthPt = attrW ?? vb?.[2] ?? 800;
+  const heightPt = attrH ?? vb?.[3] ?? 600;
+  const viewBoxStr = vb ? `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}` : `0 0 ${widthPt} ${heightPt}`;
+  const preserveAspect = extractOpeningTagAttr(innerAttrs, "preserveAspectRatio") || "xMidYMid meet";
+
+  const strippedAttrs = innerAttrs.replace(
+    /\s+(?:width|height|viewBox|preserveAspectRatio|style)\s*=\s*(?:"[^"]*"|'[^']*')/gi,
+    ""
+  );
+  const rebuiltOpenTag =
+    `<svg${strippedAttrs} viewBox="${viewBoxStr}" width="100%" height="100%" ` +
+    `preserveAspectRatio="${preserveAspect}" style="display:block;width:100%;height:100%">`;
+
+  return {
+    svgMarkup: rebuiltOpenTag + rawSvg.slice(openEnd + 1),
+    widthPt,
+    heightPt,
+  };
 }

@@ -13,6 +13,28 @@ use windows::Win32::UI::Shell::{
 };
 use windows::Win32::UI::WindowsAndMessaging::{GetClassNameW, IsChild, IsWindowVisible};
 
+fn utf16_equals_ascii(slice: &[u16], ascii: &[u8]) -> bool {
+    slice.len() == ascii.len() && slice.iter().zip(ascii).all(|(&u, &a)| u == a as u16)
+}
+
+/// Check whether a Win32 HWND belongs to Windows Explorer or Desktop without heap allocation.
+pub fn is_explorer_or_desktop_hwnd(hwnd_raw: isize) -> bool {
+    if hwnd_raw == 0 {
+        return false;
+    }
+    let hwnd = HWND(hwnd_raw as *mut _);
+    let mut buf = [0u16; 32];
+    let len = unsafe { GetClassNameW(hwnd, &mut buf) };
+    if len <= 0 {
+        return false;
+    }
+    let cls = &buf[..len as usize];
+    utf16_equals_ascii(cls, b"CabinetWClass")
+        || utf16_equals_ascii(cls, b"ExploreWClass")
+        || utf16_equals_ascii(cls, b"Progman")
+        || utf16_equals_ascii(cls, b"WorkerW")
+}
+
 /// Read Win32 window class name as a Rust String.
 pub fn window_class_name(hwnd_raw: isize) -> String {
     if hwnd_raw == 0 {

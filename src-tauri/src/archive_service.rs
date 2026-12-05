@@ -4,7 +4,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::fs::{self, File};
-use std::io::{self, Read, Write};
+use std::io::{self, BufReader, Read, Write};
 use std::path::{Component, Path, PathBuf};
 use std::time::UNIX_EPOCH;
 use zip::ZipArchive;
@@ -127,24 +127,28 @@ pub fn inspect_zip(target_path: &str) -> Result<Vec<ZipEntryInfo>, String> {
         ArchiveFormat::Zip => inspect_zip_container(target_path),
         ArchiveFormat::SevenZ => inspect_sevenz_container(target_path),
         ArchiveFormat::Rar => inspect_rar_container(target_path),
-        ArchiveFormat::Tar => inspect_tar_reader(
+        ArchiveFormat::Tar => inspect_tar_reader(BufReader::new(
             File::open(target_path).map_err(|e| format!("Cannot open archive: {e}"))?,
-        ),
+        )),
         ArchiveFormat::TarGz => {
-            let file = File::open(target_path).map_err(|e| format!("Cannot open archive: {e}"))?;
+            let file = BufReader::new(
+                File::open(target_path).map_err(|e| format!("Cannot open archive: {e}"))?,
+            );
             inspect_tar_reader(GzDecoder::new(file))
         }
     }
 }
 
 fn inspect_zip_container(target_path: &str) -> Result<Vec<ZipEntryInfo>, String> {
-    let file = File::open(target_path).map_err(|e| format!("Cannot open archive: {e}"))?;
+    let file = BufReader::new(
+        File::open(target_path).map_err(|e| format!("Cannot open archive: {e}"))?,
+    );
     let mut archive = ZipArchive::new(file).map_err(|e| format!("Invalid ZIP archive: {e}"))?;
     let total = archive.len().min(MAX_LIST_ENTRIES);
     let mut items = Vec::with_capacity(total);
 
     for idx in 0..total {
-        if let Ok(entry) = archive.by_index(idx) {
+        if let Ok(entry) = archive.by_index_raw(idx) {
             items.push(ZipEntryInfo {
                 index: idx,
                 name: decode_archive_name(entry.name_raw()),
@@ -158,7 +162,9 @@ fn inspect_zip_container(target_path: &str) -> Result<Vec<ZipEntryInfo>, String>
 }
 
 fn inspect_sevenz_container(target_path: &str) -> Result<Vec<ZipEntryInfo>, String> {
-    let mut file = File::open(target_path).map_err(|e| format!("Cannot open 7z archive: {e}"))?;
+    let mut file = BufReader::new(
+        File::open(target_path).map_err(|e| format!("Cannot open 7z archive: {e}"))?,
+    );
     let archive = sevenz_rust2::Archive::read(&mut file, &sevenz_rust2::Password::empty())
         .map_err(|e| format!("Cannot read 7z archive (encrypted or unsupported): {e}"))?;
     Ok(archive
@@ -235,10 +241,12 @@ fn build_session_dir(archive_path: &str, preview_root: &Path) -> Result<PathBuf,
     hasher.update(mtime_secs.to_le_bytes());
     let digest = format!("{:x}", hasher.finalize());
 
-    prune_preview_sessions(preview_root, KEEP_ARCHIVE_SESSIONS.saturating_sub(1));
     let session_dir = preview_root.join(format!("arc_{}", &digest[..16]));
-    fs::create_dir_all(&session_dir)
-        .map_err(|e| format!("Cannot create archive preview directory: {e}"))?;
+    if !session_dir.is_dir() {
+        prune_preview_sessions(preview_root, KEEP_ARCHIVE_SESSIONS.saturating_sub(1));
+        fs::create_dir_all(&session_dir)
+            .map_err(|e| format!("Cannot create archive preview directory: {e}"))?;
+    }
     Ok(session_dir)
 }
 
@@ -507,7 +515,9 @@ fn extract_zip_entry(
     entry_index: usize,
     session_dir: &Path,
 ) -> Result<String, String> {
-    let file = File::open(archive_path).map_err(|e| format!("Cannot open archive: {e}"))?;
+    let file = BufReader::new(
+        File::open(archive_path).map_err(|e| format!("Cannot open archive: {e}"))?,
+    );
     let mut archive = ZipArchive::new(file).map_err(|e| format!("Invalid ZIP archive: {e}"))?;
 
     let (primary_name, primary_dest) = {
@@ -802,7 +812,9 @@ fn extract_rar_entry(
 }
 
 fn open_tar_boxed(archive_path: &str, gzipped: bool) -> Result<Box<dyn Read>, String> {
-    let file = File::open(archive_path).map_err(|e| format!("Cannot open TAR archive: {e}"))?;
+    let file = BufReader::new(
+        File::open(archive_path).map_err(|e| format!("Cannot open TAR archive: {e}"))?,
+    );
     if gzipped {
         Ok(Box::new(GzDecoder::new(file)))
     } else {

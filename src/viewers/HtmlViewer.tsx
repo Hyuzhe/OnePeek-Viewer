@@ -192,6 +192,7 @@ export function HtmlViewer({ file, onPrevSibling, onNextSibling }: ViewerProps) 
           <iframe
             src={pageUrl}
             title={file.name}
+            sandbox="allow-scripts allow-forms"
             className="html-preview-iframe"
             style={
               scaleRatio !== 1
