@@ -6,12 +6,12 @@
 
 **Windows 与 Android 离线极速打开 120+ 种格式：本仓库以 GNU GPLv3 开源免费社区版完整源码（Tauri 2 + Rust + Windows 空格键 QuickLook + 图片/SVG/PDF/网页/代码/压缩包/音视频）；CAD、三维模型、CDR/PSD/AI、医学影像、CAJ 与 Office 由 OnePeek Pro 商业版提供。**
 
-[官方网站](https://onepeek.top/zh/) · [English](README.md) · [最新版本 (v1.1.3)](https://github.com/Hyuzhe/OnePeek-Viewer/releases/tag/v1.1.3) · [提交 Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [申请支持新格式](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
+[官方网站](https://onepeek.top/zh/) · [English](README.md) · [最新版本](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [微软商店](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube 演示频道](https://www.youtube.com/@onepeek_top) · [提交 Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [申请支持新格式](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
 
 [![CI](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml)
+![GitHub release](https://img.shields.io/github/v/release/Hyuzhe/OnePeek-Viewer?color=10b981)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![平台](https://img.shields.io/badge/平台-Windows%20x64%20%7C%20Android-0ea5e9)
-![版本](https://img.shields.io/badge/版本-v1.1.3-10b981)
 ![隐私](https://img.shields.io/badge/隐私-100%25%20本地离线解析-6366f1)
 ![支持格式](https://img.shields.io/badge/支持格式-120%2B-f59e0b)
 
@@ -107,6 +107,17 @@ cargo test
 
 ---
 
+## 实机视频演示与行业场景指南
+
+| 适用角色 / 场景 | 实机演示视频 (YouTube) | 完整场景说明 (`onepeek.top/zh/`) |
+| --- | --- | --- |
+| **工程制造 · 外贸采购 · 3D** | [免装 CAD 看 DXF 图层与 STEP 装配体](https://www.youtube.com/watch?v=scIk-85YL1U) | [工程与 3D 场景指南](https://onepeek.top/zh/for/engineers/) |
+| **平面印刷 · UI 设计 · 插画** | [免开 PS 开关 PSD 图层并无损缩放 CDR/AI](https://www.youtube.com/watch?v=Et-W2zS4fTI) | [平面与 UI 设计场景指南](https://onepeek.top/zh/for/designers/) |
+| **临床医生 · 口腔 CBCT · 科研** | [纯本地 DICOM / NIfTI 三视图与 3D 骨窗](https://www.youtube.com/watch?v=KCoBGhrma44) | [医学 CT 与隐私场景指南](https://onepeek.top/zh/for/medical/) |
+| **日常办公 · 财务 · 高校论文** | [按空格秒开 PPTX、Excel 与 PDF/CAJ](https://www.youtube.com/watch?v=kXq0Uot14Ec) | [办公科研指南](https://onepeek.top/zh/for/office/) · [空格预览对比](https://onepeek.top/zh/quicklook-alternative/) |
+
+---
+
 ## 支持格式指南（120+ 种格式）
 
 点击下方任意格式查看 **[OnePeek 中文官网](https://onepeek.top/zh/)** 对应格式指南：
@@ -122,16 +133,14 @@ cargo test
 
 ---
 
-## 官方预编译安装包与校验 (v1.1.3)
+## 官方下载渠道（自动同步最新版本）
 
-| 平台 | 安装包类型 | 大小 | 官方直链 | SHA-256 校验码 |
-| --- | --- | --- | --- | --- |
-| **Windows (x64)** | 单文件绿色便携 EXE | 15.2 MB (`15955456` 字节) | [OnePeek-1.1.3.exe](https://api.onepeek.top/v1/download/OnePeek-1.1.3.exe) | `dda50fa8e41ab29dde2f5c1fa312ceb8da021f74bfee886db94d90983daef112` |
-| **Android** | 通用安装包 APK | 15.1 MB (`15871840` 字节) | [OnePeek-Android-1.1.3.apk](https://api.onepeek.top/v1/download/OnePeek-Android-1.1.3.apk) | `ff84b85ef684ec4dde544d9a3319abc19d927caa1e47931caae4338f4b4b84fd` |
-
-### WinGet 包管理器
-
-已向微软官方仓库提交 `OnePeek.OnePeek` (1.1.3) 清单 PR：[microsoft/winget-pkgs#487893](https://github.com/microsoft/winget-pkgs/pull/487893)。合并后可直接使用 `winget install OnePeek.OnePeek` 安装。
+| 下载渠道 / 平台 | 安装方式 | 入口地址 |
+| --- | --- | --- |
+| **Microsoft Store（微软商店）** | 官方签名 MSIX 安装包（支持自动更新） | [微软商店获取 OnePeek](https://apps.microsoft.com/detail/9NG4WT49GTWV) |
+| **官方网站下载中心** | Windows 绿色便携单文件 EXE & Android APK + 实时 SHA-256 | [onepeek.top/zh/download](https://onepeek.top/zh/download/) |
+| **GitHub Releases** | 历史与最新预编译发行包说明 | [Latest GitHub Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) |
+| **WinGet 包管理器** | `winget install OnePeek.OnePeek` | [microsoft/winget-pkgs#487893](https://github.com/microsoft/winget-pkgs/pull/487893) |
 
 ---
 
@@ -147,8 +156,14 @@ cargo test
 上述实机截图使用以下开源公开测试文件在 OnePeek 中直接渲染：
 
 - `floorplan.dxf` — [`jscad/sample-files`](https://github.com/jscad/sample-files)
+- `flange.dxf` — [`qcad/qcad`](https://github.com/qcad/qcad)
 - `Ventilator.stp` — [`tpaviot/pythonocc-demos`](https://github.com/tpaviot/pythonocc-demos)
+- `as1-oc-214.stp` — `CAx-IF / NIST AP214 Benchmark`
+- `DamagedHelmet.glb` — [`KhronosGroup/glTF-Sample-Assets`](https://github.com/KhronosGroup/glTF-Sample-Assets)
 - `slices.psd` — [`layervault/psd.rb`](https://github.com/layervault/psd.rb)
+- `anime_character.psd` — [`852wa/Anime2.5DRig`](https://github.com/852wa/Anime2.5DRig)
+- `flag.cdr` — [`wholegroup/vector`](https://github.com/wholegroup/vector)
+- `IllustratorAppIcons.ai` — [`downtownjakebrown/IllustratorAppIcons`](https://github.com/downtownjakebrown/IllustratorAppIcons)
 - `CT_Philips.nii.gz` — [`niivue/niivue-demo-images`](https://github.com/niivue/niivue-demo-images)
 
 ---

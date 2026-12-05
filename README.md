@@ -6,12 +6,12 @@
 
 **Open 120+ file formats offline on Windows & Android. Build the GPLv3 Community Edition from source with Windows Spacebar QuickLook, or download OnePeek Pro for CAD, 3D STEP/STL, CDR/PSD/AI, DICOM/NIfTI, CAJ, eBooks & Office.**
 
-[Website](https://onepeek.top/) · [简体中文](README.zh-CN.md) · [Latest Release (v1.1.3)](https://github.com/Hyuzhe/OnePeek-Viewer/releases/tag/v1.1.3) · [Report a Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [Request a Format](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
+[Website](https://onepeek.top/) · [简体中文](README.zh-CN.md) · [Latest Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube Demos](https://www.youtube.com/@onepeek_top) · [Report a Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [Request a Format](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
 
 [![CI](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml)
+![GitHub release](https://img.shields.io/github/v/release/Hyuzhe/OnePeek-Viewer?color=10b981)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Android-0ea5e9)
-![Version](https://img.shields.io/badge/Version-v1.1.3-10b981)
 ![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline%20%26%20Local-6366f1)
 ![Formats](https://img.shields.io/badge/Formats-120%2B-f59e0b)
 
@@ -107,6 +107,17 @@ cargo test
 
 ---
 
+## Live Video Demos & Workflow Guides
+
+| Role / Workflow | Video Walkthrough (YouTube) | Full Guide (`onepeek.top`) |
+| --- | --- | --- |
+| **Engineers & 3D Designers** | [Open DXF, STEP & 3D PBR Offline](https://www.youtube.com/watch?v=scIk-85YL1U) | [CAD & 3D Workflow Guide](https://onepeek.top/for/engineers/) |
+| **Graphic & UI Designers** | [Toggle PSD Layers & Zoom CDR/AI 400%](https://www.youtube.com/watch?v=Et-W2zS4fTI) | [PSD / CDR / AI Workflow Guide](https://onepeek.top/for/designers/) |
+| **Clinicians & Medical Researchers** | [Offline DICOM / NIfTI MPR & 3D Bone](https://www.youtube.com/watch?v=KCoBGhrma44) | [Medical CT & CBCT Privacy Guide](https://onepeek.top/for/medical/) |
+| **Office & Academic Research** | [Spacebar Preview for PPTX, Excel & PDF](https://www.youtube.com/watch?v=kXq0Uot14Ec) | [Office & QuickLook Alternative](https://onepeek.top/for/office/) · [QuickLook Comparison](https://onepeek.top/quicklook-alternative/) |
+
+---
+
 ## Supported Format Guides (120+ Formats)
 
 Explore detailed format guides on **[onepeek.top](https://onepeek.top/)**:
@@ -122,16 +133,14 @@ Explore detailed format guides on **[onepeek.top](https://onepeek.top/)**:
 
 ---
 
-## Pre-Built Binary Downloads & Checksums (v1.1.3)
+## Official Downloads (Always Latest)
 
-| Platform | Package | Size | Direct Download | SHA-256 |
-| --- | --- | --- | --- | --- |
-| **Windows (x64)** | Portable Single EXE | 15.2 MB (`15955456` bytes) | [OnePeek-1.1.3.exe](https://api.onepeek.top/v1/download/OnePeek-1.1.3.exe) | `dda50fa8e41ab29dde2f5c1fa312ceb8da021f74bfee886db94d90983daef112` |
-| **Android** | Universal APK | 15.1 MB (`15871840` bytes) | [OnePeek-Android-1.1.3.apk](https://api.onepeek.top/v1/download/OnePeek-Android-1.1.3.apk) | `ff84b85ef684ec4dde544d9a3319abc19d927caa1e47931caae4338f4b4b84fd` |
-
-### WinGet (Windows Package Manager)
-
-A package submission for `OnePeek.OnePeek` (1.1.3) is open at [microsoft/winget-pkgs#487893](https://github.com/microsoft/winget-pkgs/pull/487893). Once merged, you can install via `winget install OnePeek.OnePeek`.
+| Channel / Platform | Package | Link |
+| --- | --- | --- |
+| **Microsoft Store (Windows)** | Signed MSIX Installer (Auto-Updates) | [Get OnePeek on Microsoft Store](https://apps.microsoft.com/detail/9NG4WT49GTWV) |
+| **Official Download Center** | Windows Portable EXE & Android APK + Live SHA-256 | [onepeek.top/download](https://onepeek.top/download/) |
+| **GitHub Releases** | Pre-built Release Archives & Notes | [Latest GitHub Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) |
+| **WinGet (Windows Package Manager)** | `winget install OnePeek.OnePeek` | [microsoft/winget-pkgs#487893](https://github.com/microsoft/winget-pkgs/pull/487893) |
 
 ---
 
@@ -147,8 +156,14 @@ A package submission for `OnePeek.OnePeek` (1.1.3) is open at [microsoft/winget-
 Screenshots above were captured inside OnePeek using publicly available open-source sample files:
 
 - `floorplan.dxf` — [`jscad/sample-files`](https://github.com/jscad/sample-files)
+- `flange.dxf` — [`qcad/qcad`](https://github.com/qcad/qcad)
 - `Ventilator.stp` — [`tpaviot/pythonocc-demos`](https://github.com/tpaviot/pythonocc-demos)
+- `as1-oc-214.stp` — `CAx-IF / NIST AP214 Benchmark`
+- `DamagedHelmet.glb` — [`KhronosGroup/glTF-Sample-Assets`](https://github.com/KhronosGroup/glTF-Sample-Assets)
 - `slices.psd` — [`layervault/psd.rb`](https://github.com/layervault/psd.rb)
+- `anime_character.psd` — [`852wa/Anime2.5DRig`](https://github.com/852wa/Anime2.5DRig)
+- `flag.cdr` — [`wholegroup/vector`](https://github.com/wholegroup/vector)
+- `IllustratorAppIcons.ai` — [`downtownjakebrown/IllustratorAppIcons`](https://github.com/downtownjakebrown/IllustratorAppIcons)
 - `CT_Philips.nii.gz` — [`niivue/niivue-demo-images`](https://github.com/niivue/niivue-demo-images)
 
 ---
