@@ -6,9 +6,10 @@
 
 **Windows 与 Android 离线极速打开 120+ 种格式：本仓库以 GNU GPLv3 开源免费社区版完整源码（Tauri 2 + Rust + Windows 空格键 QuickLook + 图片/SVG/PDF/网页/代码/压缩包/音视频）；CAD、三维模型、CDR/PSD/AI、医学影像、CAJ 与 Office 由 OnePeek Pro 商业版提供。**
 
-[官方网站](https://onepeek.top/zh/) · [English](README.md) · [最新版本](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [微软商店](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube 演示频道](https://www.youtube.com/@onepeek_top) · [提交 Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [申请支持新格式](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
+[官方网站](https://onepeek.top/zh/) · [网页在线试玩](https://try.onepeek.top/) · [English](README.md) · [最新版本](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [微软商店](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube 演示频道](https://www.youtube.com/@onepeek_top) · [提交 Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [申请支持新格式](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
 
 [![CI](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml)
+[![在线试玩](https://img.shields.io/badge/在线试玩-try.onepeek.top-10b981)](https://try.onepeek.top/)
 ![GitHub release](https://img.shields.io/github/v/release/Hyuzhe/OnePeek-Viewer?color=10b981)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![平台](https://img.shields.io/badge/平台-Windows%20x64%20%7C%20Android-0ea5e9)
@@ -18,6 +19,8 @@
 </div>
 
 > **Open-Core 开源模式说明：** 本公开仓库完整开源 **OnePeek Community 社区版** 可直接从源码编译运行的全部代码（Tauri 2 + Rust 桌面壳、Windows 资源管理器空格键 QuickLook 守护进程及基础内置预览器），采用 **GNU GPLv3** 协议。专业高价值引擎（CAD/DWG、3D STEP/STL、CDR/PSD/AI、DICOM/NIfTI、CAJ、Office、电子书）保留在闭源 **OnePeek Pro** 商业发行版中。
+>
+> **免安装在线试玩（macOS / Linux / Windows / 手机）：** 打开 **[try.onepeek.top](https://try.onepeek.top/)** 直接在浏览器本地用 WebAssembly/WebGL 解码 STEP 三维装配体、DXF、GLB、PSD、CDR/CMX、AI、3D CT 与 Excel（100% 本地解析、零文件上传）。
 
 ---
 
@@ -140,7 +143,7 @@ cargo test
 | **Microsoft Store（微软商店）** | 官方签名 MSIX 安装包（支持自动更新） | [微软商店获取 OnePeek](https://apps.microsoft.com/detail/9NG4WT49GTWV) |
 | **官方网站下载中心** | Windows 绿色便携单文件 EXE & Android APK + 实时 SHA-256 | [onepeek.top/zh/download](https://onepeek.top/zh/download/) |
 | **GitHub Releases** | 历史与最新预编译发行包说明 | [Latest GitHub Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) |
-| **WinGet 包管理器** | `winget install OnePeek.OnePeek` | [microsoft/winget-pkgs#487893](https://github.com/microsoft/winget-pkgs/pull/487893) |
+| **浏览器在线试玩沙盒** | 免安装纯本地 WebAssembly / WebGL（全平台） | [try.onepeek.top](https://try.onepeek.top/) |
 
 ---
 

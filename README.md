@@ -6,9 +6,10 @@
 
 **Open 120+ file formats offline on Windows & Android. Build the GPLv3 Community Edition from source with Windows Spacebar QuickLook, or download OnePeek Pro for CAD, 3D STEP/STL, CDR/PSD/AI, DICOM/NIfTI, CAJ, eBooks & Office.**
 
-[Website](https://onepeek.top/) · [简体中文](README.zh-CN.md) · [Latest Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube Demos](https://www.youtube.com/@onepeek_top) · [Report a Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [Request a Format](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
+[Website](https://onepeek.top/) · [Try Live in Browser](https://try.onepeek.top/) · [简体中文](README.zh-CN.md) · [Latest Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [Microsoft Store](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube Demos](https://www.youtube.com/@onepeek_top) · [Report a Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [Request a Format](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
 
 [![CI](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml)
+[![Live Sandbox](https://img.shields.io/badge/Live%20Sandbox-try.onepeek.top-10b981)](https://try.onepeek.top/)
 ![GitHub release](https://img.shields.io/github/v/release/Hyuzhe/OnePeek-Viewer?color=10b981)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Android-0ea5e9)
@@ -18,6 +19,8 @@
 </div>
 
 > **Open-Core Model:** This repository contains the full, buildable source code for **OnePeek Community** (Tauri 2 + Rust shell, native Windows Explorer Spacebar QuickLook daemon, and core built-in viewers) licensed under **GNU GPLv3**. Specialized commercial engines for Pro formats (CAD, 3D models, CorelDRAW/PSD/AI, DICOM/NIfTI, CAJ, Office, and e-books) remain proprietary in pre-built **OnePeek Pro** releases.
+>
+> **Try without installing (macOS / Linux / Windows / Mobile):** Test real 3D STEP, DXF, GLB, PSD, CDR/CMX, AI, 3D CT, and Excel files 100% locally in WebAssembly/WebGL with zero uploads at **[try.onepeek.top](https://try.onepeek.top/)**.
 
 ---
 
@@ -140,7 +143,7 @@ Explore detailed format guides on **[onepeek.top](https://onepeek.top/)**:
 | **Microsoft Store (Windows)** | Signed MSIX Installer (Auto-Updates) | [Get OnePeek on Microsoft Store](https://apps.microsoft.com/detail/9NG4WT49GTWV) |
 | **Official Download Center** | Windows Portable EXE & Android APK + Live SHA-256 | [onepeek.top/download](https://onepeek.top/download/) |
 | **GitHub Releases** | Pre-built Release Archives & Notes | [Latest GitHub Release](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) |
-| **WinGet (Windows Package Manager)** | `winget install OnePeek.OnePeek` | [microsoft/winget-pkgs#487893](https://github.com/microsoft/winget-pkgs/pull/487893) |
+| **Browser Live Sandbox** | Zero-Install WebAssembly / WebGL (All OS) | [try.onepeek.top](https://try.onepeek.top/) |
 
 ---
 
