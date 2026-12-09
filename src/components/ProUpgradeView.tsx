@@ -25,8 +25,8 @@ export function ProUpgradeView({ file, onGoHome }: ViewerProps) {
         <h2>{file.name}</h2>
         <p>
           {locale === "zh"
-            ? `当前 GitHub 开源社区版仅包含轻量看图、PDF、网页、代码、音视频与压缩包。前往官网下载 OnePeek 官方正式版，即可永久免费预览「${badge}」等全部 133 种格式（无损改字、拼图、3D 修复报价等增值工具支持 7 天免费试用）。`
-            : `OnePeek Community (GPLv3) includes images, PDF, HTML, Markdown/code, media, and archives. Download the official free OnePeek release to preview ${badge} and all 133 formats permanently for free (with optional Pro editing & export tools).`}
+            ? `当前 GitHub 开源社区版仅包含轻量看图、PDF、网页、代码、音视频与压缩包。前往官网下载 OnePeek 官方正式版，即可永久免费预览「${badge}」等全部 120+ 格式（无损改字、拼图、3D 修复报价等增值工具支持 7 天免费试用）。`
+            : `OnePeek Community (GPLv3) includes images, PDF, HTML, Markdown/code, media, and archives. Download the official free OnePeek release to preview ${badge} and all 120+ formats permanently for free (with optional Pro editing & export tools).`}
         </p>
         <div className="pro-locked-actions">
           <button

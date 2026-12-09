@@ -137,8 +137,8 @@ export function WelcomeDropzone({
         <div className="home-formats-section">
           <div className="home-formats-heading">
             {isZh
-              ? "社区版内置格式 & 官方免费版 133 种全格式扩展"
-              : "Built-In Community Formats & Official App 133-Format Extensions"}
+              ? "社区版内置格式 & 官方免费版 120+ 全格式扩展"
+              : "Built-In Community Formats & Official App 120+ Format Extensions"}
           </div>
           <div className="capability-grid">
             {communityCards.map((card) => (

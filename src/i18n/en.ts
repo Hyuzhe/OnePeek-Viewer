@@ -118,7 +118,7 @@ export const EN_DICT: Record<I18nKey, string> = {
   "lic.statusTrial": "7-Day Full Pro Trial · {days} days left",
   "lic.statusExpired": "Trial Ended · Free Basic Edition",
   "lic.freeTitle": "Always Free Viewing",
-  "lic.freeDesc": "Offline preview across all 133 formats (including CAD, STEP, PSD, CDR, DICOM CT, CAJ, and Office) plus the default Geek Amber theme remain free forever.",
+  "lic.freeDesc": "Offline preview across all 120+ formats (including CAD, STEP, PSD, CDR, DICOM CT, CAJ, and Office) plus the default Geek Amber theme remain free forever.",
   "lic.proTitle": "Pro Value-Added Tools (Includes 7-Day Free Trial)",
   "lic.proDesc":
     "Lossless DOCX/PPTX/PDF text edit, PDF Page Manager, Image Crop/Grid-Slice/Collage, Excel inline edit/XLSX export, 3D Mesh Auto-Repair/CNC & Print Quote/2-Point Measure/STL & STEP export, CAJ-to-PDF, Anon DICOM PNG, Hi-Res exports & 5 extra themes across up to 3 devices.",
@@ -144,7 +144,7 @@ export const EN_DICT: Record<I18nKey, string> = {
   "lic.checkUpdate": "Check Updates",
   "lic.lockedBadge": "{badge} · Pro Feature",
   "lic.lockedDesc":
-    "Your 7-day Pro tools trial has ended. Offline preview across all 133 formats remains free forever. Activate a one-time Pro license to unlock {badge} and all Pro editing, 3D repair/quote & export tools.",
+    "Your 7-day Pro tools trial has ended. Offline preview across all 120+ formats remains free forever. Activate a one-time Pro license to unlock {badge} and all Pro editing, 3D repair/quote & export tools.",
   "lic.unlockBtn": "Enter License Key",
   "lic.getProShort": "Buy Pro",
 
