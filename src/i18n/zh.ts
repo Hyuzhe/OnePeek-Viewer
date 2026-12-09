@@ -115,11 +115,11 @@ export const ZH_DICT = {
   "lic.statusPro": "专业版已永久激活",
   "lic.statusTrial": "7 天全功能免费试用中 · 剩余 {days} 天",
   "lic.statusExpired": "试用已结束 · 基础免费版",
-  "lic.freeTitle": "永久免费功能",
-  "lic.freeDesc": "基础看图（10 种常见图片格式）+ Markdown 与文本/代码高亮（35+ 格式）+ 极客猿默认主题永久免费使用。",
-  "lic.proTitle": "专业版 Pro 解锁（7 天免费全功能试用）",
+  "lic.freeTitle": "永久免费预览",
+  "lic.freeDesc": "官方版全部 133 种格式（含 CAD/STEP/PSD/CDR/医学 CT/CAJ/Office）均支持本地永久免费离线查看 + 默认配色主题。",
+  "lic.proTitle": "Pro 增值工具包（7 天免费试用）",
   "lic.proDesc":
-    "Office（PPT/Word/Excel）、PDF、CAJ 知网文献、PSD/AI/CDR 设计稿、EPUB/MOBI、3D CAD 测量、医学影像、音视频、ZIP/7Z/RAR 压缩包与全部 6 套配色；单码支持 3 台设备，可随时解绑换机。",
+    "无损改字（PDF/DOCX/PPTX）、PDF 页面管理、图片裁切/九宫格切图/多图拼图、Excel 内联编辑导出、3D 网格自动修复/CNC 打印报价/测距/导出 STL 与 STEP、CAJ 转完整 PDF、医学 CT 脱敏截图与全部 6 套配色；1 码支持 3 台设备，可随时解绑换机。",
   "lic.credLabel": "授权凭据",
   "lic.proCredFallback": "专业版永久授权",
   "lic.devicesLabel": "设备名额",
@@ -142,7 +142,7 @@ export const ZH_DICT = {
   "lic.checkUpdate": "检查软件更新",
   "lic.lockedBadge": "{badge} · 专业版功能",
   "lic.lockedDesc":
-    "7 天全功能免费试用已结束。基础看图与文本阅读永久免费；如需继续极速预览「{badge}」等专业格式并解锁高分导出、3D 测量与全套配色，请购买或输入激活码解锁专业版。",
+    "7 天 Pro 增值工具试用已结束。全部 133 种格式预览与看图功能依然永久免费；如需继续使用无损改字、页面管理、九宫格拼图、3D 修复报价测距、高清导出与全部配色，请输入激活码解锁专业版。",
   "lic.unlockBtn": "输入激活码解锁",
   "lic.getProShort": "购买专业版",
 

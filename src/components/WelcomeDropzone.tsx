@@ -70,15 +70,15 @@ export function WelcomeDropzone({
       icon: Box,
       title: isZh ? "2D / 3D CAD 工业图纸" : "2D / 3D CAD Engineering",
       desc: isZh
-        ? "DWG · DXF · STEP · IGES · STL · 3MF · GLB（Pro 商业版离线引擎）"
-        : "DWG · DXF · STEP · IGES · STL · 3MF · GLB (OnePeek Pro)",
+        ? "DWG · DXF · STEP · IGES · STL · 3MF · GLB（官方免费版永久预览 · 可选 Pro 工具）"
+        : "DWG · DXF · STEP · IGES · STL · 3MF · GLB (Free in Official App · Optional Pro Tools)",
     },
     {
       icon: Crown,
       title: isZh ? "设计 · 医学影像 · 学术文献 · 办公" : "Design, Medical, CAJ & Office",
       desc: isZh
-        ? "CDR · PSD · AI · DICOM/NIfTI · CAJ · EPUB · Word / Excel / PPT（Pro）"
-        : "CDR · PSD · AI · DICOM/NIfTI · CAJ · EPUB · DOCX/XLSX/PPTX (Pro)",
+        ? "CDR · PSD · AI · DICOM/NIfTI · CAJ · EPUB · Word/Excel/PPT（官方免费版永久预览）"
+        : "CDR · PSD · AI · DICOM/NIfTI · CAJ · EPUB · DOCX/XLSX/PPTX (Free in Official App)",
     },
   ];
 
@@ -137,8 +137,8 @@ export function WelcomeDropzone({
         <div className="home-formats-section">
           <div className="home-formats-heading">
             {isZh
-              ? "社区版内置免费格式 & Pro 版专业扩展"
-              : "Built-In Community Formats & OnePeek Pro Extensions"}
+              ? "社区版内置格式 & 官方免费版 133 种全格式扩展"
+              : "Built-In Community Formats & Official App 133-Format Extensions"}
           </div>
           <div className="capability-grid">
             {communityCards.map((card) => (

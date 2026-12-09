@@ -4,9 +4,9 @@
 
 # OnePeek — Open-Core 离线万能文件查看器与 Windows 空格预览工具
 
-**Windows 与 Android 离线极速打开 120+ 种格式：本仓库以 GNU GPLv3 开源免费社区版完整源码（Tauri 2 + Rust + Windows 空格键 QuickLook + 图片/SVG/PDF/网页/代码/压缩包/音视频）；CAD、三维模型、CDR/PSD/AI、医学影像、CAJ 与 Office 由 OnePeek Pro 商业版提供。**
+**Windows 与 Android 离线极速预览 133 种格式：本仓库以 GNU GPLv3 开源社区版完整源码（Tauri 2 + Rust + Windows 空格键 QuickLook + 图片/SVG/PDF/网页/代码/压缩包/音视频）；官方免费发行版直接永久免费开放全部 133 种格式预览（含 CAD、3D、CDR/PSD/AI、医学影像、CAJ、Word `.docx`/`.doc` 与 Excel 彩虹列），可选 Pro 买断解锁改字编辑、切图拼图与 3D 修复报价导出等增值工具。**
 
-[官方网站](https://onepeek.top/zh/) · [网页在线试玩](https://try.onepeek.top/) · [English](README.md) · [最新版本](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [微软商店](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube 演示频道](https://www.youtube.com/@onepeek_top) · [提交 Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [申请支持新格式](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
+[中文官网](https://onepeek.top/zh/) · [全格式可检索清单](https://onepeek.top/zh/formats/) · [网页在线试玩](https://try.onepeek.top/) · [English](README.md) · [最新版本](https://github.com/Hyuzhe/OnePeek-Viewer/releases/latest) · [微软商店](https://apps.microsoft.com/detail/9NG4WT49GTWV) · [YouTube 演示频道](https://www.youtube.com/@onepeek_top) · [提交 Bug](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=bug_report.md) · [申请支持新格式](https://github.com/Hyuzhe/OnePeek-Viewer/issues/new?template=format_request.md)
 
 [![CI](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Hyuzhe/OnePeek-Viewer/actions/workflows/ci.yml)
 [![在线试玩](https://img.shields.io/badge/在线试玩-try.onepeek.top-10b981)](https://try.onepeek.top/)
@@ -14,32 +14,28 @@
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![平台](https://img.shields.io/badge/平台-Windows%20x64%20%7C%20Android-0ea5e9)
 ![隐私](https://img.shields.io/badge/隐私-100%25%20本地离线解析-6366f1)
-![支持格式](https://img.shields.io/badge/支持格式-120%2B-f59e0b)
+![支持格式](https://img.shields.io/badge/支持格式-133%20种永久免费预览-f59e0b)
 
 </div>
 
-> **Open-Core 开源模式说明：** 本公开仓库完整开源 **OnePeek Community 社区版** 可直接从源码编译运行的全部代码（Tauri 2 + Rust 桌面壳、Windows 资源管理器空格键 QuickLook 守护进程及基础内置预览器），采用 **GNU GPLv3** 协议。专业高价值引擎（CAD/DWG、3D STEP/STL、CDR/PSD/AI、DICOM/NIfTI、CAJ、Office、电子书）保留在闭源 **OnePeek Pro** 商业发行版中。
+> **Open-Core 模式升级说明：** 本公开仓库完整开源 **OnePeek Community 社区版** 可从源码独立编译的全部代码（Tauri 2 + Rust 桌面壳、Windows 空格键 QuickLook 守护进程及基础查看器），采用 **GNU GPLv3** 协议。前往官网下载预编译的 **OnePeek 官方免费版**（[onepeek.top/zh](https://onepeek.top/zh/)），即可**永久免费预览全部 133 种格式**（CAD/DWG、3D STEP/STL、CDR/PSD/AI、DICOM/NIfTI、CAJ、Word `.docx`/`.doc` A4 分页、Excel 彩虹列、PPTX、电子书）；**OnePeek Pro** 为可选买断制增值生产力工具（无损改字、PDF 页面管理、九宫格切图/拼图、3D 修复报价测距、高清导出等，附 7 天试用）。
 >
 > **免安装在线试玩（macOS / Linux / Windows / 手机）：** 打开 **[try.onepeek.top](https://try.onepeek.top/)** 直接在浏览器本地用 WebAssembly/WebGL 解码 STEP 三维装配体、DXF、GLB、PSD、CDR/CMX、AI、3D CT 与 Excel（100% 本地解析、零文件上传）。
 
 ---
 
-## 社区版（GPLv3 开源）与 Pro 商业版对比
+## 社区开源版 · 官方免费预览版 · Pro 增值工具对比
 
-| 能力 / 格式支持 | OnePeek Community (`GPL-3.0-only`, 本仓库源码) | OnePeek Pro (预编译商业发行版) |
-| --- | :---: | :---: |
-| **Tauri 2 + Rust 极速桌面壳 + 6 套主题配色全解锁** | 支持（完整源码） | 支持 |
-| **Windows 空格键秒开预览（`quicklook_daemon.rs` + `shell_explorer.rs`）** | 支持（完整源码） | 支持 |
-| **常见图片与 SVG 矢量图 (`JPG`, `PNG`, `WebP`, `GIF`, `SVG`, `AVIF`) + PNG 导出** | 支持 | 支持 |
-| **PDF 高清阅读器 (`pdfjs-dist`) + 单页导出 PNG** | 支持 | 支持 |
-| **本地 HTML/XHTML 沙箱隔离预览（`html_engine.rs`）** | 支持 | 支持 |
-| **Markdown 与 35+ 编程语言代码文本（自动识别 GBK / UTF-8 / UTF-16）** | 支持 | 支持 |
-| **压缩包 (`ZIP`, `7Z`, `RAR`, `TAR`, `TAR.GZ`) 免解压直看与本地音视频流** | 支持 | 支持 |
-| **网络依赖审计** | **零 HTTP / 网络请求 Crate** | 可选联网授权验证与安全更新 |
-| **2D / 3D CAD (`DWG`, `DXF`, `STEP/STP`, `IGES/IGS`, `STL`, `3MF`, `GLB`)** | —（引导前往 Pro） | 支持 |
-| **平面与矢量源稿 (`CDR/CMX`, `PSD/PSB`, `AI`)** | —（引导前往 Pro） | 支持 |
-| **医学影像 (`DICOM/DCM`, `NIfTI .nii/.nii.gz`, `NRRD`, 三视图 + 3D)** | —（引导前往 Pro） | 支持 |
-| **学术与办公 (`CAJ/KDH/NH`, `EPUB/MOBI/AZW3`, `Word`, `Excel`, `PPT`)** | —（引导前往 Pro） | 支持 |
+| 能力 / 格式支持 | OnePeek Community (`GPL-3.0-only`, 本仓库源码) | 官方免费发行版 (`onepeek.top` / 微软商店) | OnePeek Pro (可选买断增值工具) |
+| --- | :---: | :---: | :---: |
+| **Tauri 2 + Rust 桌面壳 & Windows 空格键秒开预览** | 支持（完整源码） | **永久免费** | 支持 |
+| **图片/SVG、PDF、HTML、Markdown、37 种代码、ZIP/7Z/RAR 与音视频** | 支持 | **永久免费** | 支持 |
+| **网络依赖审计** | **零 HTTP / 网络请求 Crate** | 可选更新检查 | 联网激活码校验与更新 |
+| **2D / 3D CAD 预览 (`DWG`, `DXF`, `STEP/STP`, `IGES`, `STL`, `3MF`, `GLB`)** | —（引导前往官方免费版） | **永久免费看** | + 网格修复、3D 打印/CNC 报价、两点测距、导出 STL/STEP |
+| **平面原稿 (`CDR/CMX`, `PSD/PSB` 图层, `AI`) 与图片工坊** | —（引导前往官方免费版） | **永久免费看** | + 图片裁切、九宫格/四宫格切图、多图拼图、高清 PNG/PDF 导出 |
+| **医学影像 (`DICOM/DCM`, `NIfTI .nii/.nii.gz`, `NRRD`, 三视图 + 3D)** | —（引导前往官方免费版） | **永久免费看** | + 患者隐私脱敏截图（导出纯净 PNG） |
+| **学术与办公 (`CAJ/KDH/NH`, `EPUB/MOBI/AZW3`, `.docx/.doc` A4, `XLSX` 彩虹列, `PPTX`)** | —（引导前往官方免费版） | **永久免费看** | + DOCX/PPTX/PDF 无损改字、PDF 页面管理、XLSX 导出、CAJ 转 PDF |
+| **配色主题方案** | 6 套配色全开放 | 默认主题免费 | 解锁全部 6 套配色主题 |
 
 ---
 
@@ -121,9 +117,9 @@ cargo test
 
 ---
 
-## 支持格式指南（120+ 种格式）
+## 支持格式检索目录（133 种后缀）
 
-点击下方任意格式查看 **[OnePeek 中文官网](https://onepeek.top/zh/)** 对应格式指南：
+点击进入 **[onepeek.top/zh/formats/](https://onepeek.top/zh/formats/)** 即时搜索 18 大类 133 种格式与对应工具说明：
 
 | 分类 | 常见支持格式 |
 | --- | --- |
@@ -150,7 +146,8 @@ cargo test
 ## 开源协议与授权说明
 
 - **OnePeek Community 社区版（本仓库源码）：** 基于 **GNU General Public License v3.0 (`GPL-3.0-only`)** 开源，任何人均可自由研究、编译与二次分发遵循 GPLv3 的衍生作品，详见 [`LICENSE`](LICENSE)。
-- **OnePeek Pro 商业版：** 采用商业闭源双授权（Dual Licensing）。中国区买断授权 **\$10** 至 **\$49**（约 **¥70** 起，支持支付宝付款，详见 [onepeek.top/zh/](https://onepeek.top/zh/)）；海外区定价 **\$19** 至 **\$79**，详见 [onepeek.top](https://onepeek.top/)。
+- **OnePeek 官方免费版（Windows / Android）：** 全部 133 种格式本地离线预览永久免费、零广告（见 [onepeek.top/zh/download](https://onepeek.top/zh/download/)）。
+- **OnePeek Pro 增值工具版（可选买断）：** 软件内赠 7 天 Pro 工具试用；中国区一次性买断 **\$10** 至 **\$49**（约 **¥70** 起，支持支付宝，详见 [onepeek.top/zh/](https://onepeek.top/zh/)）；海外区 **\$19** 至 **\$79**，均享购后 14 天无忧退款。官方扩展格式引擎与 Pro 增值工具代码保留商业闭源授权。
 
 ---
 

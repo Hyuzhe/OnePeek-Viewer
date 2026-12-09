@@ -117,11 +117,11 @@ export const EN_DICT: Record<I18nKey, string> = {
   "lic.statusPro": "Pro Edition Permanently Activated",
   "lic.statusTrial": "7-Day Full Pro Trial · {days} days left",
   "lic.statusExpired": "Trial Ended · Free Basic Edition",
-  "lic.freeTitle": "Always Free",
-  "lic.freeDesc": "Core image viewing (10 image formats), Markdown & syntax-highlighted code/text (35+ formats), and default Geek Amber theme forever.",
-  "lic.proTitle": "OnePeek Pro (Includes 7-Day Free Trial)",
+  "lic.freeTitle": "Always Free Viewing",
+  "lic.freeDesc": "Offline preview across all 133 formats (including CAD, STEP, PSD, CDR, DICOM CT, CAJ, and Office) plus the default Geek Amber theme remain free forever.",
+  "lic.proTitle": "Pro Value-Added Tools (Includes 7-Day Free Trial)",
   "lic.proDesc":
-    "Office (Word/PPT/Excel), PDF, CAJ, PSD/AI/CDR, EPUB/MOBI, 3D CAD + Measurement, Medical DICOM, Audio/Video, ZIP/7Z/RAR archives, Hi-Res Export, and 6 themes across up to 3 devices.",
+    "Lossless DOCX/PPTX/PDF text edit, PDF Page Manager, Image Crop/Grid-Slice/Collage, Excel inline edit/XLSX export, 3D Mesh Auto-Repair/CNC & Print Quote/2-Point Measure/STL & STEP export, CAJ-to-PDF, Anon DICOM PNG, Hi-Res exports & 5 extra themes across up to 3 devices.",
   "lic.credLabel": "License Key",
   "lic.proCredFallback": "Lifetime Pro License",
   "lic.devicesLabel": "Device Slots",
@@ -144,7 +144,7 @@ export const EN_DICT: Record<I18nKey, string> = {
   "lic.checkUpdate": "Check Updates",
   "lic.lockedBadge": "{badge} · Pro Feature",
   "lic.lockedDesc":
-    "Your 7-day Pro trial has ended. Core images and text remain free forever. Unlock {badge}, Hi-Res Export, 3D Measurement, and all themes with a one-time Pro license.",
+    "Your 7-day Pro tools trial has ended. Offline preview across all 133 formats remains free forever. Activate a one-time Pro license to unlock {badge} and all Pro editing, 3D repair/quote & export tools.",
   "lic.unlockBtn": "Enter License Key",
   "lic.getProShort": "Buy Pro",
 
