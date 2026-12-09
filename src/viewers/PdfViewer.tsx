@@ -8,7 +8,7 @@ import {
 import { BottomPageNav } from "../components/BottomPageNav";
 import { BottomToolBar, type BottomToolGroup } from "../components/BottomToolBar";
 import * as pdfjsLib from "pdfjs-dist";
-import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import { createPdfDocumentParams, ensurePdfWorker } from "../core/pdfConfig";
 import type { ViewerProps } from "../core/types";
 import { useI18n } from "../i18n";
 import {
@@ -22,7 +22,7 @@ import { StorageService } from "../services/storage";
 import { ViewerError, ViewerLoading } from "../components/StatusView";
 import { useStageWheelZoom } from "./office/useStageWheelZoom";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+ensurePdfWorker();
 
 type PdfFitMode = "page" | "width" | "manual";
 
@@ -110,7 +110,7 @@ export function PdfViewer({ file }: ViewerProps) {
 
     const loader = FileBridge.readBinary(file.path);
     loader
-      .then((buf) => pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise)
+      .then((buf) => pdfjsLib.getDocument(createPdfDocumentParams(new Uint8Array(buf))).promise)
       .then((pdfDoc) => {
         if (!active) {
           pdfDoc.destroy();
